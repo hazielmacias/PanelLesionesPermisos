@@ -1,0 +1,563 @@
+/* ========================================
+   VARIABLES Y COLORES TEOTIHUACÁN
+======================================== */
+:root {
+    --primary: #E67E22;
+    --primary-dark: #D35400;
+    --primary-light: #F39C12;
+    --secondary: #2C3E50;
+    --secondary-dark: #1A252F;
+    --success: #27AE60;
+    --danger: #E74C3C;
+    --warning: #F39C12;
+    --light: #ECF0F1;
+    --white: #FFFFFF;
+    --text: #2C3E50;
+    --text-light: #7F8C8D;
+    --border: #BDC3C7;
+    --shadow: rgba(0, 0, 0, 0.08);
+    --shadow-hover: rgba(0, 0, 0, 0.15);
+}
+
+/* ========================================
+   ANIMACIONES GLOBALES
+======================================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+@keyframes spin {
+    from { 
+        transform: rotate(0deg); 
+    }
+    to { 
+        transform: rotate(360deg); 
+    }
+}
+
+/* ========================================
+   RESET Y BASE
+======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #F5F7FA;
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* Fondos específicos por página */
+.casa-club-body,
+.comedor-body {
+    background: #F5F7FA;
+    padding: 20px 0;
+}
+
+/* ========================================
+   CONTENEDOR PRINCIPAL
+======================================== */
+.registro-container {
+    max-width: 550px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+/* ========================================
+   HEADER DEL FORMULARIO
+======================================== */
+.registro-header {
+    background: white;
+    border-radius: 16px;
+    padding: 35px 30px;
+    text-align: center;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.registro-logo {
+    width: 140px;
+    height: auto;
+    margin-bottom: 25px;
+}
+
+.header-badge-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+.casa-club-badge-top {
+    background: #FFF5E6;
+    color: var(--primary);
+}
+
+.comedor-badge-top {
+    background: #D1FAE5;
+    color: #059669;
+}
+
+.registro-header-content h1 {
+    font-size: 1.8rem;
+    color: var(--secondary);
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.registro-subtitle {
+    color: var(--text-light);
+    font-size: 0.95rem;
+}
+
+/* ========================================
+   CARD PRINCIPAL DEL FORMULARIO
+======================================== */
+.registro-card {
+    background: white;
+    border-radius: 16px;
+    padding: 35px 30px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    border-top: 4px solid var(--primary);
+}
+
+.comedor-theme {
+    border-top-color: #10B981;
+}
+
+/* ========================================
+   FORMULARIO Y CAMPOS
+======================================== */
+.registro-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-field label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.form-field label svg {
+    color: var(--text-light);
+    flex-shrink: 0;
+}
+
+.form-input,
+.form-select {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #E1E8ED;
+    border-radius: 10px;
+    font-size: 1rem;
+    background: #F9FAFB;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    color: var(--text);
+}
+
+textarea.form-input {
+    min-height: 90px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.form-input:focus,
+.form-select:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.1);
+}
+
+.comedor-theme .form-input:focus,
+.comedor-theme .form-select:focus {
+    border-color: #10B981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+.form-select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B7280' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 40px;
+}
+
+.form-input::placeholder {
+    color: #9CA3AF;
+}
+
+.form-field small {
+    display: block;
+    margin-top: 6px;
+    color: #6B7280;
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+/* ========================================
+   BANNERS INFORMATIVOS
+======================================== */
+.info-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    background: #FFF5E6;
+    border: 1px solid #FDE68A;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.comedor-info {
+    background: #D1FAE5;
+    border-color: #A7F3D0;
+}
+
+.info-banner svg {
+    flex-shrink: 0;
+    color: #D97706;
+    margin-top: 2px;
+}
+
+.comedor-info svg {
+    color: #059669;
+}
+
+.info-banner p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text);
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+/* ========================================
+   BOTONES
+======================================== */
+.btn-registro {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 24px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 10px;
+    font-family: inherit;
+}
+
+.casa-club-btn {
+    background: var(--primary);
+    color: white;
+}
+
+.casa-club-btn:hover:not(:disabled) {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(230, 126, 34, 0.3);
+}
+
+.comedor-btn {
+    background: #10B981;
+    color: white;
+}
+
+.comedor-btn:hover:not(:disabled) {
+    background: #059669;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.btn-registro:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.btn-registro:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-salida {
+    background: var(--white);
+    color: var(--secondary);
+    border: 2px solid #E1E8ED;
+}
+
+.btn-salida:hover:not(:disabled) {
+    background: #F9FAFB;
+    transform: translateY(-2px);
+    border-color: var(--primary);
+}
+
+.button-group-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+/* ========================================
+   LOADING INDICATOR
+======================================== */
+#loadingIndicator {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    color: var(--primary);
+}
+
+#loadingIndicator svg {
+    animation: spin 1s linear infinite;
+    margin: 0 auto;
+}
+
+#loadingIndicator p {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* ========================================
+   NOTIFICACIONES
+======================================== */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 18px 24px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    animation: slideIn 0.3s ease;
+    min-width: 280px;
+    max-width: 400px;
+}
+
+.notification.success {
+    background: linear-gradient(135deg, #27AE60 0%, #229954 100%);
+    color: white;
+}
+
+.notification.error {
+    background: linear-gradient(135deg, #E74C3C 0%, #C0392B 100%);
+    color: white;
+}
+
+.notification svg {
+    flex-shrink: 0;
+}
+
+.notification span {
+    line-height: 1.4;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+.registro-footer {
+    text-align: center;
+    padding: 25px 20px;
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+/* ========================================
+   SECCIONES CONDICIONALES
+======================================== */
+#camposLesion,
+#camposPermiso {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+#camposLesion .form-field,
+#camposPermiso .form-field {
+    margin-top: 0;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+@media (max-width: 768px) {
+    .registro-container {
+        padding: 20px 15px;
+    }
+    
+    .registro-header {
+        padding: 25px 20px;
+    }
+    
+    .registro-logo {
+        width: 120px;
+    }
+    
+    .registro-header-content h1 {
+        font-size: 1.5rem;
+    }
+    
+    .registro-card {
+        padding: 25px 20px;
+    }
+    
+    .notification {
+        left: 15px;
+        right: 15px;
+        min-width: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .registro-header-content h1 {
+        font-size: 1.3rem;
+    }
+    
+    .btn-registro {
+        font-size: 0.95rem;
+        padding: 14px 20px;
+    }
+    
+    .header-badge-top {
+        font-size: 0.85rem;
+        padding: 6px 12px;
+    }
+    
+    .form-field label {
+        font-size: 0.8rem;
+    }
+    
+    .form-input,
+    .form-select {
+        font-size: 0.95rem;
+        padding: 12px 14px;
+    }
+}
+
+/* ========================================
+   UTILIDADES
+======================================== */
+.text-center {
+    text-align: center;
+}
+
+.mb-0 {
+    margin-bottom: 0;
+}
+
+.mt-10 {
+    margin-top: 10px;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.mt-30 {
+    margin-top: 30px;
+}
+
+/* ========================================
+   ESTADOS Y ACCESIBILIDAD
+======================================== */
+.form-input:disabled,
+.form-select:disabled {
+    background-color: #F3F4F6;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.form-input:invalid:not(:placeholder-shown) {
+    border-color: var(--danger);
+}
+
+.form-input:valid:not(:placeholder-shown) {
+    border-color: var(--success);
+}
+
+/* Focus visible para accesibilidad */
+*:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* ========================================
+   PRINT STYLES
+======================================== */
+@media print {
+    body {
+        background: white;
+    }
+    
+    .registro-header,
+    .registro-card {
+        box-shadow: none;
+        border: 1px solid #E1E8ED;
+    }
+    
+    .btn-registro,
+    #loadingIndicator {
+        display: none;
+    }
+}
